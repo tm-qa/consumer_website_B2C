@@ -14,6 +14,8 @@ pipeline {
   environment {
     CI = 'true'
     PATH = '/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
+    SELECTED_BRANCH = "${params.Branch ?: 'newb2c'}"
+    SELECTED_SERVER = "${params.Server ?: 'Prod'}"
   }
 
   stages {
@@ -38,14 +40,14 @@ pipeline {
     stage('Run Playwright tests') {
       steps {
         sh '''
-          if [ "${params.Server}" = "Sanity" ]; then
+          if [ "$SELECTED_SERVER" = "Sanity" ]; then
             export BASE_URL='https://www.wpc.sanity.turtle-feature.com/'
           else
             export BASE_URL='https://www.turtlemintinsurance.com/'
           fi
 
-          echo "Branch: ${params.Branch}"
-          echo "Server: ${params.Server}"
+          echo "Branch: $SELECTED_BRANCH"
+          echo "Server: $SELECTED_SERVER"
           echo "Base URL: $BASE_URL"
 
           npm run test:ci
