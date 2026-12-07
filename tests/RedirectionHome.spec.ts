@@ -9,11 +9,11 @@ test.beforeEach(async ({ page }) => {
 
 test('@Hompagevalidation', async ({ page }) => {
     const hp = new Homepage(page);
-    // await hp.Home();
+    await hp.Home();
     await hp.Expertcall();
 })
 
-// test('FindAdvisorePage',async ({page})=> {
-//     const adv = new advisor(page);
-//     await adv.findAdvisor();
-// })
+test('FindAdvisorePage',async ({page})=> {
+    const adv = new advisor(page);
+    await adv.findAdvisor();
+})

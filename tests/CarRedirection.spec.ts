@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
     // await page.goto('https://www.wpc.sanity.turtle-feature.com/');
 });
 
-test('Car validation', async ({ page }) => {
+test('@smoke Car validation', async ({ page }) => {
     const car = new Car(page);
     // await hp.Home();
     await car.CarPage();
