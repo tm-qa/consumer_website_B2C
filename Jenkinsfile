@@ -15,6 +15,7 @@ pipeline {
     stage('Install dependencies') {
       steps {
         sh '''
+          rm -rf allure-results allure-report test-results playwright-report
           node --version
           npm --version
           npm ci
