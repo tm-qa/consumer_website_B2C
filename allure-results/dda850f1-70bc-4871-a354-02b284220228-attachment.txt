@@ -1,0 +1,52 @@
+ AUTOMATION_LOG: ==>  Hamburger clicked
+ AUTOMATION_LOG: ==>  Car clicked
+ AUTOMATION_LOG: ==>  Hamburger clicked
+ AUTOMATION_LOG: ==>  Bike clicked
+ AUTOMATION_LOG: ==>  Hamburger clicked
+ AUTOMATION_LOG: ==>  Health clicked
+ AUTOMATION_LOG: ==>  Hamburger clicked
+ AUTOMATION_LOG: ==>  Life clicked
+ AUTOMATION_LOG: ==>  Hamburger clicked
+ AUTOMATION_LOG: ==>  Raise claim clicked
+ AUTOMATION_LOG: ==>  menu clicked
+ AUTOMATION_LOG: ==>  Become POSP clicked
+ AUTOMATION_LOG: ==>  Logo clicked
+ AUTOMATION_LOG: ==>  Bike clicked
+https://sanity.turtle-feature.com/v2/two-wheeler-insurance/two-wheeler-profile/tw-registration-info
+ AUTOMATION_LOG: ==>  Car redirection clicked
+https://sanity.turtle-feature.com/v2/car-insurance/car-profile/car-registration-info
+ AUTOMATION_LOG: ==>  Health redirection clicked
+https://sanity.turtle-feature.com/health-insurance/health-profile/profile-gender
+ AUTOMATION_LOG: ==>  Term redirection clicked
+https://sanity.turtle-feature.com/life-insurance/profile/term/about-insured?_gl=1*i5egr*_ga*NDIyNzM3ODcuMTY5MTY3MDI5OQ..*_ga_RKQFLJSGZQ*MTY5MTY3MDI5OC4xLjEuMTY5MTY3MDQ5NC41NC4wLjA.
+ AUTOMATION_LOG: ==>  Investment redirection clicked
+https://sanity.turtle-feature.com/life-insurance/profile/investment-planning/about-insured?_gl=1*t05nbk*_ga*MTc4MTQ0NTMzNi4xNjkxMTMwMTU4*_ga_RKQFLJSGZQ*MTY5MTE0NzI5Mi42LjEuMTY5MTE0Nzg0MC41MS4wLjA.
+ AUTOMATION_LOG: ==>  Child Savings redirection clicked
+https://sanity.turtle-feature.com/life-insurance/profile/saving-for-child/about-insured?_gl=1*umig96*_ga*MTc4MTQ0NTMzNi4xNjkxMTMwMTU4*_ga_RKQFLJSGZQ*MTY5MTE0NzI5Mi42LjEuMTY5MTE0Nzg0MC41MS4wLjA.
+ AUTOMATION_LOG: ==>  Pension redirection clicked
+https://sanity.turtle-feature.com/life-insurance/profile/retirement/about-insured?_gl=1*umig96*_ga*MTc4MTQ0NTMzNi4xNjkxMTMwMTU4*_ga_RKQFLJSGZQ*MTY5MTE0NzI5Mi42LjEuMTY5MTE0Nzg0MC41MS4wLjA.
+ AUTOMATION_LOG: ==>  Download app clicked
+https://play.google.com/store/apps/details?id=com.turtlemintconsumerapp&referrer=utm_source%3Dtm_website%26utm_campaign%3Dhealth_ic_page%26c%3Dhealth_ic_page%26pid%3Dtm_website%26af_tranid%3DMTAzMTA4NzY0NTU4NzE0OTk4MTc%3D%26af_dp%3Dturtlemint%253A%252F%252Fconsumerapp%252F
+ AUTOMATION_LOG: ==>  car clicked
+ AUTOMATION_LOG: ==>  Health clicked
+ AUTOMATION_LOG: ==>  Life clicked
+ AUTOMATION_LOG: ==>  Life selected in find advisor
+ AUTOMATION_LOG: ==>  Find Nearby Advisor clicked
+ AUTOMATION_LOG: ==>  4 entered
+ AUTOMATION_LOG: ==>  1 entered
+ AUTOMATION_LOG: ==>  1 entered
+ AUTOMATION_LOG: ==>  0 entered
+ AUTOMATION_LOG: ==>  2 entered
+ AUTOMATION_LOG: ==>  8 entered
+ AUTOMATION_LOG: ==>  Submit clicked
+https://www.wpc.sanity.turtle-feature.com/insurance-advisor-near-me/?vertical=Life&pincode=411028&offset=0
+ AUTOMATION_LOG: ==>  Car selected in find advisor
+ AUTOMATION_LOG: ==>  Find Nearby Advisor clicked
+ AUTOMATION_LOG: ==>  4 entered
+ AUTOMATION_LOG: ==>  1 entered
+ AUTOMATION_LOG: ==>  1 entered
+ AUTOMATION_LOG: ==>  0 entered
+ AUTOMATION_LOG: ==>  2 entered
+ AUTOMATION_LOG: ==>  8 entered
+ AUTOMATION_LOG: ==>  Submit clicked
+https://www.wpc.sanity.turtle-feature.com/insurance-advisor-near-me/?vertical=FW&pincode=411028&offset=0

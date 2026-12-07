@@ -1,0 +1,4 @@
+ AUTOMATION_LOG: ==>  Car clicked
+ AUTOMATION_LOG: ==>  Bike clicked
+ AUTOMATION_LOG: ==>  Health clicked
+ AUTOMATION_LOG: ==>  Life clicked

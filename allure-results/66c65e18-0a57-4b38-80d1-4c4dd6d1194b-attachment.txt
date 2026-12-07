@@ -1,0 +1,10 @@
+ AUTOMATION_LOG: ==>  Expert call widget clicked
+ AUTOMATION_LOG: ==>  Health verticle selected
+ AUTOMATION_LOG: ==>  Save and next clicked
+ AUTOMATION_LOG: ==>  purchase a new policy selected
+ AUTOMATION_LOG: ==>  Renew policy selected
+ AUTOMATION_LOG: ==>  review insurnace portfolio selected
+ AUTOMATION_LOG: ==>  Save and next clicked
+ AUTOMATION_LOG: ==>  Name entered
+ AUTOMATION_LOG: ==>  Mobile Number entered
+ AUTOMATION_LOG: ==>  send otp clicked

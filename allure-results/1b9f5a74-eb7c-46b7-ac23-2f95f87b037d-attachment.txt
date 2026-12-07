@@ -1,0 +1,34 @@
+ AUTOMATION_LOG: ==>  car dropdown clicked
+Total insurnace:  10
+Options: [
+  'National Car Insurance',
+  'HDFC ERGO Car Insurance',
+  'New India Assurance Car Insurance',
+  'Bajaj Car Insurance',
+  'TATA AIG Car Insurance',
+  'ICICI Lombard Car Insurance',
+  'United India Car Insurance',
+  'Royal Sundaram Car Insurance',
+  'Cholamandalam Car Insurance',
+  'IFFCO Tokio Car Insurance'
+]
+List under car dropdown:  17
+Lists: [
+  'Third-Party',
+  'Comprehensive',
+  'Own Damage',
+  'Zero Depreciation',
+  'Compare Car Insurance',
+  'Cashless Garage',
+  'Bajaj Cashless Garages',
+  'Cholamandalam Cashless Garages',
+  'Future Generali Cashless Garages',
+  'HDFC Ergo Cashless Garages',
+  'ICICI Lombard Cashless Garages',
+  'Kotak Cashless Garages',
+  'National Cashless Garages',
+  'Royal Sundaram Cashless Garages',
+  'SBI Cashless Garages',
+  'Car Insurance Claim Process',
+  'Blogs'
+]

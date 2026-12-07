@@ -1,0 +1,7 @@
+ AUTOMATION_LOG: ==>  Car clicked
+ AUTOMATION_LOG: ==>  Bike clicked
+ AUTOMATION_LOG: ==>  Health clicked
+ AUTOMATION_LOG: ==>  Life clicked
+ AUTOMATION_LOG: ==>  Raise claim clicked
+ AUTOMATION_LOG: ==>  Become POSP clicked
+ AUTOMATION_LOG: ==>  Logo clicked

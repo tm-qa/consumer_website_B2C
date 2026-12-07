@@ -1,0 +1,8 @@
+ AUTOMATION_LOG: ==>  Life selected in find advisor
+ AUTOMATION_LOG: ==>  Find Nearby Advisor clicked
+ AUTOMATION_LOG: ==>  4 entered
+ AUTOMATION_LOG: ==>  1 entered
+ AUTOMATION_LOG: ==>  1 entered
+ AUTOMATION_LOG: ==>  0 entered
+ AUTOMATION_LOG: ==>  2 entered
+ AUTOMATION_LOG: ==>  8 entered

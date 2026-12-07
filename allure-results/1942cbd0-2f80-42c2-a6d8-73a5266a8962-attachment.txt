@@ -1,0 +1,16 @@
+ AUTOMATION_LOG: ==>  car dropdown clicked
+Total insurnace:  10
+Options: [
+  'National Car Insurance',
+  'HDFC ERGO Car Insurance',
+  'New India Assurance Car Insurance',
+  'Bajaj Car Insurance',
+  'TATA AIG Car Insurance',
+  'ICICI Lombard Car Insurance',
+  'United India Car Insurance',
+  'Royal Sundaram Car Insurance',
+  'Cholamandalam Car Insurance',
+  'IFFCO Tokio Car Insurance'
+]
+List under car dropdown:  0
+Lists: []
