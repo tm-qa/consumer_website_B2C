@@ -2,11 +2,8 @@ pipeline {
   agent any
 
   parameters {
-    choice(name: 'Branch', choices: ['Dev_branch', 'newb2c', 'master'], description: 'Git branch to build')
-    choice(name: 'groupName', choices: ['Full_suite', 'Smoke', 'Homepage', 'Car'], description: 'Playwright suite to run')
-    choice(name: 'Environment', choices: ['Prod', 'Stage', 'Sanity'], description: 'Test environment')
-    choice(name: 'server', choices: ['https://app.turtlemintpro.com/', 'https://app.turtlemintinsurance.com/', 'https://app.sanity.turtle-feature.com/'], description: 'Application server')
-    choice(name: 'ninjaserver', choices: ['https://ninja.turtlemintinsurance.com/', 'https://ninja.sanity.turtle-feature.com/'], description: 'Ninja server')
+    choice(name: 'Branch', choices: ['newb2c', 'master', 'Dev_branch'], description: 'Git branch to build')
+    choice(name: 'Server', choices: ['Prod', 'Sanity'], description: 'Environment server')
   }
 
   options {
@@ -17,9 +14,6 @@ pipeline {
   environment {
     CI = 'true'
     PATH = '/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin'
-    BASE_URL = "${params.server ?: 'https://app.turtlemintpro.com/'}"
-    NINJA_SERVER = "${params.ninjaserver ?: 'https://ninja.turtlemintinsurance.com/'}"
-    TEST_ENVIRONMENT = "${params.Environment ?: 'Prod'}"
   }
 
   stages {
@@ -44,18 +38,17 @@ pipeline {
     stage('Run Playwright tests') {
       steps {
         sh '''
-          echo "Branch: ${params.Branch}"
-          echo "Suite: ${params.groupName}"
-          echo "Environment: ${params.Environment}"
-          echo "Server: ${params.server}"
-          echo "Ninja server: ${params.ninjaserver}"
+          if [ "${params.Server}" = "Sanity" ]; then
+            export BASE_URL='https://www.wpc.sanity.turtle-feature.com/'
+          else
+            export BASE_URL='https://www.turtlemintinsurance.com/'
+          fi
 
-          case "${params.groupName}" in
-            Smoke) npx playwright test --project=chromium --grep '@smoke' ;;
-            Homepage) npx playwright test --project=chromium --grep '@Hompagevalidation|FindAdvisorePage' ;;
-            Car) npx playwright test --project=chromium --grep '@smoke' ;;
-            *) npm run test:ci ;;
-          esac
+          echo "Branch: ${params.Branch}"
+          echo "Server: ${params.Server}"
+          echo "Base URL: $BASE_URL"
+
+          npm run test:ci
         '''
       }
       post {
