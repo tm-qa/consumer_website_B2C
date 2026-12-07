@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 // import dotenv from 'dotenv';
 // import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+// dotenv.config({ path: resolve(__dirname, '.env') });
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -24,7 +24,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     actionTimeout: 15000,
     navigationTimeout: 30000,
-    headless: false,
+    headless: !!process.env.CI,
   },
 
   timeout: 120000,
@@ -69,7 +69,7 @@ export default defineConfig({
     ['list'],
     ['html', { outputFolder: 'playwright-report', open: 'never' }],
     ['allure-playwright', {
-      detail: false   //Do NOT log Playwright internal actions
+      detail: false
     }],]
 
 });
