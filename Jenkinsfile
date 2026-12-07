@@ -23,6 +23,12 @@ pipeline {
   }
 
   stages {
+    stage('Checkout selected branch') {
+      steps {
+        git url: 'git://127.0.0.1:9418/consumer_website_B2C', branch: "${params.Branch ?: 'newb2c'}"
+      }
+    }
+
     stage('Install dependencies') {
       steps {
         sh '''
