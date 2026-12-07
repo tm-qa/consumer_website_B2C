@@ -3,8 +3,7 @@ import { Homepage } from '../Pages/Homepage.page';
 import { advisor } from '../Pages/FindAdvisor.page';
 
 test.beforeEach(async ({ page }) => {
-    await page.goto('https://www.turtlemintinsurance.com/');
-    // await page.goto('https://www.wpc.sanity.turtle-feature.com/');
+    await page.goto(process.env.BASE_URL || 'https://www.turtlemintinsurance.com/');
 });
 
 test('@Hompagevalidation', async ({ page }) => {
@@ -13,7 +12,7 @@ test('@Hompagevalidation', async ({ page }) => {
     await hp.Expertcall();
 })
 
-test('FindAdvisorePage',async ({page})=> {
+test('FindAdvisorePage', async ({ page }) => {
     const adv = new advisor(page);
     await adv.findAdvisor();
 })
