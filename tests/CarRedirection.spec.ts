@@ -11,3 +11,16 @@ test('@smoke Car validation', async ({ page }) => {
     // await hp.Home();
     await car.CarPage();
 })
+
+test.afterEach(async ({ page }, testInfo) => {
+    if (testInfo.status !== testInfo.expectedStatus) {
+        const video = page.video();
+        if (video) {
+            await page.close();
+            await testInfo.attach('Failure video', {
+                path: await video.path(),
+                contentType: 'video/webm'
+            });
+        }
+    }
+});
