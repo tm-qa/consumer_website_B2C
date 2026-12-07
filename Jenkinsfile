@@ -29,7 +29,13 @@ pipeline {
       }
       post {
         always {
-          archiveArtifacts artifacts: 'playwright-report/**,test-results/**,allure-results/**', allowEmptyArchive: true
+          sh 'npx allure-commandline generate allure-results --clean -o allure-report'
+          archiveArtifacts artifacts: 'playwright-report/**,test-results/**,allure-results/**,allure-report/**', allowEmptyArchive: true
+          allure([
+            includeProperties: false,
+            jdk: '',
+            results: [[path: 'allure-results']]
+          ])
         }
       }
     }
