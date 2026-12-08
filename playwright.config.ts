@@ -20,7 +20,7 @@ export default defineConfig({
   use: {
     // baseURL: config.app.baseURL,
     trace: 'on-first-retry',
-    video: 'on',
+    video: 'retain-on-failure',
     screenshot: 'only-on-failure',
     actionTimeout: 15000,
     navigationTimeout: 30000,
