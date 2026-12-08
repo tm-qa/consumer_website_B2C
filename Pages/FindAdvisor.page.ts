@@ -33,6 +33,7 @@ export class advisor {
         this.text = page.locator("//p[text()='OTP Verification']");
         this.Resend = page.locator("//span[text()='Resend code']");
     }
+    
 
 
     async findAdvisor() {

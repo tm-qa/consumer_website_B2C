@@ -114,6 +114,7 @@ export class Car {
         await TestUtil.click(this.Pune.nth(1), "Pune Clicked in cashless garage");
         await this.page.waitForTimeout(2000);
         await this.page.goBack();
+        
 
         //addons
         await this.page.waitForTimeout(2000);
