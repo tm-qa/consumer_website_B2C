@@ -131,10 +131,6 @@ export class Car {
 
 
 
-
-
-
-
     }
 
 }

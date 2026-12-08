@@ -61,7 +61,7 @@ export class TestUtil {
 
     if (step) console.log(" AUTOMATION_LOG: ==> ", step);
   }
-  
+
   static async pressSequentially(locator: Locator, value: string, step?: string) {
     await locator.waitFor({ state: "visible", timeout: 20000 });
     await locator.scrollIntoViewIfNeeded();
@@ -70,7 +70,7 @@ export class TestUtil {
     await locator.pressSequentially(value, { delay: 100 });
 
     if (step) console.log(" AUTOMATION_LOG: ==> ", step);
-}
+  }
 
   static async screenshot(page: Page) {
     const buffer = await page.screenshot({ fullPage: true });
@@ -243,48 +243,71 @@ export class TestUtil {
   static async getLatestOtpFromLogs(
     phoneNumber: string,
     podPrefix: string,
-    namespace: string
+    namespace: string,
+    retries: number = 6,
+    retryDelayMs: number = 5000
   ): Promise<string> {
 
-    // Find matching pods
-    const { stdout: pods } = await execFileAsync(
-      'kubectl',
-      ['get', 'pods', '-n', namespace, '-o', 'name']
-    );
+    let lastError: unknown;
 
-    const podNames = pods.split(/\r?\n/)
-      .filter(pod => pod.startsWith(`pod/${podPrefix}-`));
+    for (let attempt = 1; attempt <= retries; attempt++) {
+      try {
+        // Find matching pods
+        const { stdout: pods } = await execFileAsync(
+          'kubectl',
+          ['get', 'pods', '-n', namespace, '-o', 'name'],
+          { timeout: 15000 }
+        );
 
-    if (!podNames.length) {
-      throw new Error(`Pod not found: ${podPrefix}`);
-    }
+        const podNames = pods.split(/\r?\n/)
+          .filter(pod => pod.startsWith(`pod/${podPrefix}-`));
 
-    let latestOtp: string | null = null;
-
-    // Fetch logs and extract OTP
-    for (const pod of podNames) {
-      const { stdout } = await execFileAsync(
-        'kubectl',
-        ['logs', pod.replace('pod/', ''), '-n', namespace],
-        {
-          maxBuffer: 10 * 1024 * 1024
+        if (!podNames.length) {
+          throw new Error(`Pod not found: ${podPrefix} in namespace ${namespace}`);
         }
-      );
 
-      for (const line of stdout.split(/\r?\n/)) {
-        if (line.includes('Generated OTP') && line.includes(phoneNumber)) {
-          const match = line.match(/\bis\s+(\d{4})\b/);
-          if (match) latestOtp = match[1];
+        let latestOtp: string | null = null;
+
+        // Fetch logs and extract OTP
+        for (const pod of podNames) {
+          const { stdout } = await execFileAsync(
+            'kubectl',
+            ['logs', pod.replace('pod/', ''), '-n', namespace, '--since=10m'],
+            {
+              timeout: 15000,
+              maxBuffer: 10 * 1024 * 1024
+            }
+          );
+
+          for (const line of stdout.split(/\r?\n/)) {
+            if (line.includes('Generated OTP') && line.includes(phoneNumber)) {
+              const match = line.match(/\bis\s+(\d{4})\b/);
+              if (match) latestOtp = match[1];
+            }
+          }
+        }
+
+        if (latestOtp) {
+          console.log(`Latest OTP: ${latestOtp}`);
+          return latestOtp;
+        }
+
+        throw new Error(`OTP not found for ${phoneNumber} in ${namespace}`);
+      } catch (error) {
+        lastError = error;
+        const message = error instanceof Error ? error.message : String(error);
+        console.log(`OTP log attempt ${attempt}/${retries} failed: ${message}`);
+
+        if (attempt < retries) {
+          await new Promise(resolve => setTimeout(resolve, retryDelayMs));
         }
       }
     }
 
-    if (!latestOtp) {
-      throw new Error(`OTP not found for ${phoneNumber}`);
-    }
-
-    console.log(`Latest OTP: ${latestOtp}`);
-    return latestOtp;
+    throw new Error(
+      `Unable to retrieve OTP for ${phoneNumber} after ${retries} attempts. `
+      + (lastError instanceof Error ? lastError.message : String(lastError))
+    );
   }
 
 

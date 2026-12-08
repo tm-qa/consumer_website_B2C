@@ -452,8 +452,24 @@ export class Homepage {
         await TestUtil.screenshot(this.page);
         await TestUtil.click(this.OTP, 'send otp clicked');
         await TestUtil.screenshot(this.page);
-        if (this.page.url().includes('sanity')&& !process.env.JENKINS_URL) {
-            const otp = await TestUtil.getLatestOtpFromLogs('8208805844', 'auth-service-v2', 'sanity');
+
+        const isJenkins = !!process.env.JENKINS_URL;
+        const isSanityUrl = this.page.url().includes('sanity.turtle-feature.com')
+            || !!process.env.BASE_URL?.includes('sanity.turtle-feature.com');
+
+        if (isJenkins) {
+            await expect(this.otp1).toBeVisible({ timeout: 15000 });
+            console.log('OTP entry skipped on Jenkins; OTP popup reached successfully');
+            await TestUtil.screenshot(this.page);
+        } else if (isSanityUrl) {
+            await expect(this.otp1).toBeVisible({ timeout: 15000 });
+            const otp = await TestUtil.getLatestOtpFromLogs(
+                '8208805844',
+                'auth-service-v2',
+                process.env.OTP_NAMESPACE || 'sanity',
+                12,
+                5000
+            );
             const digits = otp.split('');
             console.log('OTP received:', otp);
             await TestUtil.fill(this.otp1, digits[0], 'OTP digit 1 entered');
