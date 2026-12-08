@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
-    "test:ci": "playwright test --project=chromium"
+    "test:ci": "playwright test",
+    "test:web": "playwright test --project=web-chromium",
+    "test:ios": "playwright test --project=ios-iphone-17-pro",
+    "test:android": "playwright test --project=android-pixel-11"
   },
   "keywords": [],
   "author": "",
