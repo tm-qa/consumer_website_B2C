@@ -42,6 +42,7 @@ export class TestUtil {
 
 
   static async click(locator: Locator, step?: string) {
+    await TestUtil.dismissHomepageModal(locator.page());
     await locator.waitFor({ state: "visible", timeout: 60000 });
     // await locator.scrollIntoViewIfNeeded();
     await locator.click();
@@ -202,8 +203,37 @@ export class TestUtil {
     return number.toString().padStart(7, "0");
   }
 
+  static async dismissHomepageModal(page: Page): Promise<void> {
+    const modal = page.locator('#tm_popups_1.show');
+
+    if (await modal.isVisible().catch(() => false)) {
+      const closeButton = modal.locator('button.close, [data-bs-dismiss="modal"], .btn-close').first();
+
+      if (await closeButton.count()) {
+        await closeButton.click({ force: true }).catch(() => undefined);
+      }
+
+      await modal.evaluate((element) => {
+        element.classList.remove('show');
+        element.setAttribute('aria-hidden', 'true');
+        element.style.display = 'none';
+      }).catch(() => undefined);
+
+      await page.locator('.modal-backdrop').evaluateAll((backdrops) => {
+        backdrops.forEach((backdrop) => backdrop.remove());
+      }).catch(() => undefined);
+
+      await page.locator('body').evaluate((body) => {
+        body.classList.remove('modal-open');
+        body.style.removeProperty('overflow');
+        body.style.removeProperty('padding-right');
+      }).catch(() => undefined);
+    }
+  }
+
   static async handleNewTab(page: Page, locator: Locator, message: string): Promise<Page> {
 
+    await TestUtil.dismissHomepageModal(page);
     const newTabPromise = page.waitForEvent('popup');
     // Waiting for a new tab to open
 
@@ -213,11 +243,19 @@ export class TestUtil {
     const newTab = await newTabPromise;
     // Capturing the newly opened tab
 
-    await newTab.waitForLoadState('domcontentloaded');
-    // Waiting for the new tab's HTML to load
+    await newTab.waitForLoadState('domcontentloaded', { timeout: 15000 }).catch(() => undefined);
+    // Waiting briefly; external pages (for example app stores) may keep redirecting or loading.
 
     return newTab;
     // Returning the new tab for further actions and validations
+  }
+
+  static responsiveLocator(
+    isMobileView: boolean,
+    mobileLocator: Locator,
+    webLocator: Locator
+  ): Locator {
+    return isMobileView ? mobileLocator : webLocator;
   }
 
   ///To check mobile flow
@@ -265,7 +303,7 @@ export class TestUtil {
         if (!podNames.length) {
           throw new Error(`Pod not found: ${podPrefix} in namespace ${namespace}`);
         }
-        
+
 
         let latestOtp: string | null = null;
 

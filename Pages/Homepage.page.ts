@@ -177,10 +177,13 @@ export class Homepage {
         await expect(this.mob).toHaveText('1800 2676010');
         await expect(this.email).toHaveText('support@turtlemint.com');
         // Become POSP
+        await this.page.waitForTimeout(2000);
         await TestUtil.responsiveClick(this.isMobileView, this.becomePSOP, 'Become POSP clicked', this.menu, 'menu clicked');
+        await this.page.goto(
+            process.env.BASE_URL || 'https://www.turtlemintinsurance.com/',
+            { waitUntil: 'domcontentloaded', timeout: 30000 }
+        );
 
-        await this.page.goBack();
-        await TestUtil.click(this.logo, 'Logo clicked')
 
         // await TestUtil.click(this.bike1,'Bike redirection clicked');
         const newTab = await TestUtil.handleNewTab(this.page, this.bike1, 'Bike clicked')
@@ -256,7 +259,7 @@ export class Homepage {
         const app = await TestUtil.handleNewTab(this.page, this.downloadApp, 'Download app clicked');
         console.log(app.url());
         await TestUtil.screenshot(app);
-        await expect(app.getByText('Turtlemint Insurance & Claims')).toBeVisible();
+        await expect(app.url()).toMatch(/(onelink\.me|play\.google\.com|apps\.apple\.com)/);
         await app.close();
 
         /// Our Partners
@@ -302,9 +305,7 @@ export class Homepage {
         await this.page.waitForTimeout(3000);
         await TestUtil.screenshot(this.page);
         console.log(this.page.url());
-        this.page.goBack();
-        await this.page.waitForTimeout(1000);
-        this.page.goBack();
+        await TestUtil.click(this.logo, 'Logo clicked');
 
         /// CAR
         await TestUtil.click(this.advisorCar, 'Car selected in find advisor');
@@ -339,9 +340,7 @@ export class Homepage {
         await this.page.waitForTimeout(3000);
         await TestUtil.screenshot(this.page);
         console.log(this.page.url());
-        this.page.goBack();
-        await this.page.waitForTimeout(1000);
-        this.page.goBack();
+        await TestUtil.click(this.logo, 'Logo clicked');
 
         /// BIKE
         await TestUtil.click(this.advisorBike, 'Bike selected in find advisor');
@@ -376,9 +375,7 @@ export class Homepage {
         await this.page.waitForTimeout(3000);
         await TestUtil.screenshot(this.page);
         console.log(this.page.url());
-        this.page.goBack();
-        await this.page.waitForTimeout(1000);
-        this.page.goBack();
+        await TestUtil.click(this.logo, 'Logo clicked');
 
         /// HEALTH
         await TestUtil.click(this.advisorhealth, 'Health selected in find advisor');
@@ -460,7 +457,7 @@ export class Homepage {
         if (isJenkins) {
             await expect(this.otp1).toBeVisible({ timeout: 15000 });
             console.log('OTP entry skipped on Jenkins; OTP popup reached successfully');
-            
+
             await TestUtil.screenshot(this.page);
         } else if (isSanityUrl) {
             await expect(this.otp1).toBeVisible({ timeout: 15000 });

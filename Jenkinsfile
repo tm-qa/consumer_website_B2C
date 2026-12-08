@@ -42,8 +42,10 @@ pipeline {
         sh '''
           if [ "$SELECTED_SERVER" = "Sanity" ]; then
             export BASE_URL='https://www.wpc.sanity.turtle-feature.com/'
+            unset OTP_NAMESPACE
           else
             export BASE_URL='https://www.turtlemintinsurance.com/'
+            unset OTP_NAMESPACE
           fi
 
           echo "Branch: $SELECTED_BRANCH"
