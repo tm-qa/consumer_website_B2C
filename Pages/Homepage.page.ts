@@ -460,6 +460,7 @@ export class Homepage {
         if (isJenkins) {
             await expect(this.otp1).toBeVisible({ timeout: 15000 });
             console.log('OTP entry skipped on Jenkins; OTP popup reached successfully');
+            
             await TestUtil.screenshot(this.page);
         } else if (isSanityUrl) {
             await expect(this.otp1).toBeVisible({ timeout: 15000 });
